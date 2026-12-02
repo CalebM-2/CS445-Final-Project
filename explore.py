@@ -81,12 +81,11 @@ def main() -> None:
     print("Play type counts:")
     print(plays["play_type"].value_counts().to_string(), "\n")
 
-    # Baseline: always predict the most common play type.
-    share = plays["play_type"].value_counts(normalize=True)
-    print(f"Majority-class baseline accuracy: {share.iloc[0]:.3f} "
-          f"('{share.index[0]}')\n")
-
     rp = plays[plays["play_type"].isin(["run", "pass"])]
+    share = rp["play_type"].value_counts(normalize=True)
+    print(f"Majority-class baseline accuracy: {share.iloc[0]:.3f} "
+        f"('{share.index[0]}')\n")
+
     print("Pass rate by season:")
     print(rp.groupby("season")["play_type"]
             .apply(lambda s: (s == "pass").mean()).round(3).to_string(), "\n")
