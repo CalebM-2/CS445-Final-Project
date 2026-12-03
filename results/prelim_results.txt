@@ -1,0 +1,18 @@
+### Preliminary Results
+
+We have successfully downloaded and processed NFL play-by-play data from nflverse and completed our first machine 
+learning experiment. Our initial dataset contains 228,983 training plays from the 2016–2022 seasons and 33,963 
+validation plays from the 2023 season. For this experiment, we focused on predicting whether an offensive play 
+would be a run or pass.
+
+We trained two logistic regression models and compared them against a majority-class baseline. The first model 
+used only game situation features, while the second also included the offensive team as a categorical feature.
+
+The majority-class baseline achieved 58.12% accuracy and a log loss of 0.6800. The situation-only logistic regression
+ model improved performance to 65.06% accuracy and 0.6230 log loss. However, adding team identity resulted in slightly
+  worse performance, with 64.92% accuracy and 0.6232 log loss.
+
+These preliminary results suggest that game situation features provide useful information for predicting offensive
+ play calls, while team identity has not yet demonstrated an improvement. We will investigate whether other models,
+  particularly gradient boosted trees, can better capture team-specific tendencies. These results are preliminary and
+   have not yet been evaluated on our reserved 2024 and 2025 test seasons.
