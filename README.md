@@ -35,4 +35,10 @@ Leakage
 
 Only information available before the snap is used. Formation and personnel are excluded unless a decision says otherwise. Splits are by season, never by random play, because plays within a game are correlated.
 
+
+For run_all.py
+There are 6 groups - main, window, within, rich, success, fourth
+python run_all.py //This runs everything
+python run_all.py --only [group] //This runs only the specified group
+python run_all.py --skip [group] //This runs all but the specified group
 Use of AI tools:
