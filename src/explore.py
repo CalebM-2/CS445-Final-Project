@@ -66,7 +66,7 @@ def load_season(season: int) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", type=int, default=2016)
-    ap.add_argument("--end", type=int, default=2023)
+    ap.add_argument("--end", type=int, default=2025)
     args = ap.parse_args()
 
     pbp = pd.concat([load_season(s) for s in range(args.start, args.end + 1)],
